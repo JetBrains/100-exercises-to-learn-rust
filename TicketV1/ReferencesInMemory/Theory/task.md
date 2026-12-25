@@ -23,21 +23,21 @@ let r = &s;
 you'll get something like this in memory:
 
 ```
-           --------------------------------------
-           |                                    |
-      +----v----+--------+----------+      +----|----+
+                     +--------------------------+
+                     v                          |
+      +------------- s -------------+      +----|----+
+      |         |        |          |      |    |    |
 Stack | pointer | length | capacity |      | pointer |
-      |  |      |   3    |    5     |      |         |
-      +--|  ----+--------+----------+      +---------+
-         |          s                           r
-         |
-         v
-       +---+---+---+---+---+
-Heap   | H | e | y | ? | ? |
-       +---+---+---+---+---+
+      |    |    |   3    |    3     |      |         |
+      +----|----+--------+----------+      +---------+
+           |                                    r
+           v
+       +---+---+---+
+Heap   | H | e | y |
+       +---+---+---+
 ```
 
-It's a pointer to a pointer to the heap-allocated data, if you will.
+Here, `r` points to the entire `String` value `s`. The pointer inside `s` points to the bytes on the heap.
 The same goes for `&mut String`.
 
 ## Not all pointers point to the heap
